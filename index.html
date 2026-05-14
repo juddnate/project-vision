@@ -7,13 +7,116 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header>
-      <h1>Orbit</h1>
-    </header>
+    <div class="app-shell">
+      <!-- sidebar -->
+      <aside class="sidebar">
+        <aside class="sidebar">
+          <button class="sidebar-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
 
-    <main>
-      <p>App coming soon...</p>
-    </main>
+          <nav class="sidebar-nav">
+            <a href="#" aria-label="Board view">&#9632;</a>
+            <!-- #9632 is a placeholder value -->
+            <a href="#" aria-label="Calendar view">&#9632;</a>
+            <a href="#" aria-label="Stats">&#9632;</a>
+          </nav>
+        </aside>
+      </aside>
+
+      <!-- content -->
+      <main class="main-content">
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span class="stat-label">Backlog</span>
+            <span class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">In Progress</span>
+            <span class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Done</span>
+            <span class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Complete</span>
+            <span class="stat-value">0%</span>
+          </div>
+        </div>
+
+        <!-- kanban columns -->
+        <div class="kanban-board">
+          <div class="kanban-column">
+            <div class="column-header">
+              <h2>Backlog</h2>
+            </div>
+            <div class="column-body">
+              <!-- task cards -->
+              <div class="column-body">
+                <div class="task-card">
+                  <p class="task-title">Design homepage</p>
+                  <p class="task-date">Due: June 10</p>
+                </div>
+                <div class="task-card">
+                  <p class="task-title">Write copy</p>
+                  <p class="task-date">Due: June 12</p>
+                </div>
+              </div>
+            </div>
+            <div class="column-footer">
+              <button class="add-task-btn">+ Add Task</button>
+            </div>
+          </div>
+
+          <div class="kanban-column">
+            <div class="column-header">
+              <h2>In Progress</h2>
+            </div>
+            <div class="column-body">
+              <!-- task cards -->
+              <div class="column-body">
+                <div class="task-card">
+                  <p class="task-title">Work on css</p>
+                  <p class="task-date">Due: June 15</p>
+                </div>
+                <div class="task-card">
+                  <p class="task-title">Work on js</p>
+                  <p class="task-date">Due: June 22</p>
+                </div>
+              </div>
+            </div>
+            <div class="column-footer">
+              <button class="add-task-btn">+ Add Task</button>
+            </div>
+          </div>
+
+          <div class="kanban-column">
+            <div class="column-header">
+              <h2>Done</h2>
+            </div>
+            <div class="column-body">
+              <!-- task cards -->
+              <div class="column-body">
+                <div class="task-card">
+                  <p class="task-title">Design calender</p>
+                  <p class="task-date">Due: June 30</p>
+                </div>
+                <div class="task-card">
+                  <p class="task-title">Add colour theme</p>
+                  <p class="task-date">Due: June 30</p>
+                </div>
+              </div>
+            </div>
+            <div class="column-footer">
+              <button class="add-task-btn">+ Add Task</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
 
     <script src="js/app.js"></script>
   </body>
