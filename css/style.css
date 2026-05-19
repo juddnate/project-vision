@@ -118,6 +118,12 @@ body {
   background-color: var(--accent-glow);
 }
 
+/* side active state */
+.sidebar-nav a.active {
+  color: var(--accent);
+  background-color: var(--accent-glow);
+}
+
 /* main content */
 .main-content {
   flex: 1; /* takes up all remaining horizontal space */
@@ -199,6 +205,9 @@ body {
   padding: 10px 12px;
   border-bottom: 0.5px solid var(--border-subtle);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .column-header h2 {
@@ -264,13 +273,15 @@ body {
   padding: 10px 12px;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .task-card:hover {
   border-color: var(--accent-border);
   background-color: var(--bg-hover);
+  transform: translateY(-2px);
 }
 
 .task-title {
@@ -302,4 +313,155 @@ body {
 
 .kanban-column:nth-child(2) .task-card .task-title {
   color: var(--accent);
+}
+
+/* title bar */
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.title-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-shadow: 0 0 14px var(--accent);
+}
+
+.active-project {
+  font-size: 10px;
+  color: var(--accent);
+  opacity: 0.5;
+  background-color: var(--accent-glow);
+  border: 0.5px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.title-bar-hint {
+  font-size: 10px;
+  color: rgba(255, 80, 80, 0.6);
+  letter-spacing: 0.5px;
+}
+
+/* active column accent bar */
+.kanban-column {
+  position: relative;
+}
+
+.kanban-column::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: transparent;
+}
+
+.kanban-column:nth-child(2)::before {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* card top row */
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* category tags */
+.card-tag {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 0.5px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: lowercase;
+  letter-spacing: 0.3px;
+}
+
+.tag-css {
+  color: rgba(0, 229, 255, 0.65);
+  background: rgba(0, 229, 255, 0.08);
+  border-color: rgba(0, 229, 255, 0.18);
+}
+
+.tag-js {
+  color: rgba(255, 200, 50, 0.7);
+  background: rgba(255, 200, 50, 0.08);
+  border-color: rgba(255, 200, 50, 0.2);
+}
+
+.tag-ui {
+  color: rgba(191, 95, 255, 0.7);
+  background: rgba(191, 95, 255, 0.08);
+  border-color: rgba(191, 95, 255, 0.2);
+}
+
+.tag-copy {
+  color: rgba(100, 200, 120, 0.7);
+  background: rgba(100, 200, 120, 0.08);
+  border-color: rgba(100, 200, 120, 0.18);
+}
+
+/* overdue date colour */
+.task-date.overdue {
+  color: rgba(255, 80, 80, 0.65);
+}
+
+/* done column */
+.kanban-column:nth-child(3) .task-card {
+  opacity: 0.4;
+}
+
+.kanban-column:nth-child(3) .task-title {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-muted);
+}
+/* column count badge */
+.col-count {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 1px 7px;
+  letter-spacing: 0.5px;
+}
+
+/* active column badge accent colour */
+.kanban-column:nth-child(2) .col-count {
+  color: rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+/* page fade-in on load */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-shell {
+  animation: fadeIn 0.4s ease forwards;
 }

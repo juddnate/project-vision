@@ -22,16 +22,26 @@
           </button>
 
           <nav class="sidebar-nav">
-            <a href="#" aria-label="Board view">&#9632;</a>
-            <!-- #9632 is a placeholder value -->
+            <a href="#" class="active" aria-label="Board view">&#9632;</a>
             <a href="#" aria-label="Calendar view">&#9632;</a>
             <a href="#" aria-label="Stats">&#9632;</a>
+            <!-- #9632 is a placeholder value -->
           </nav>
         </aside>
       </aside>
 
       <!-- content -->
       <main class="main-content">
+        <header class="title-bar">
+          <div class="title-bar-left">
+            <span class="app-logo">ORBIT</span>
+            <span class="active-project">Personal Site</span>
+          </div>
+
+          <div class="title-bar-right">
+            <span class="title-bar-hint">1 overdue</span>
+          </div>
+        </header>
         <div class="stats-bar">
           <div class="stat-card">
             <span class="stat-label">Backlog</span>
@@ -56,17 +66,31 @@
           <div class="kanban-column">
             <div class="column-header">
               <h2>Backlog</h2>
+              <span class="col-count">3</span>
             </div>
             <div class="column-body">
               <!-- task cards -->
               <div class="column-body">
                 <div class="task-card">
-                  <p class="task-title">Design homepage</p>
-                  <p class="task-date">Due: June 10</p>
+                  <div class="card-top">
+                    <p class="task-title">Write landing page copy</p>
+                    <span class="card-tag tag-copy">copy</span>
+                  </div>
+                  <p class="task-date overdue">May 2</p>
                 </div>
                 <div class="task-card">
-                  <p class="task-title">Write copy</p>
-                  <p class="task-date">Due: June 12</p>
+                  <div class="card-top">
+                    <p class="task-title">Design logo varients</p>
+                    <span class="card-tag tag-ui">design</span>
+                  </div>
+                  <p class="task-date">Jun 14</p>
+                </div>
+                <div class="task-card">
+                  <div class="card-top">
+                    <p class="task-title">Set up analytics</p>
+                    <span class="card-tag tag-js">js</span>
+                  </div>
+                  <p class="task-date">Jun 18</p>
                 </div>
               </div>
             </div>
@@ -78,17 +102,24 @@
           <div class="kanban-column">
             <div class="column-header">
               <h2>In Progress</h2>
+              <span class="col-count">2</span>
             </div>
             <div class="column-body">
               <!-- task cards -->
               <div class="column-body">
                 <div class="task-card">
-                  <p class="task-title">Work on css</p>
-                  <p class="task-date">Due: June 15</p>
+                  <div class="card-top">
+                    <p class="task-title">Build kanban layout</p>
+                    <span class="card-tag tag-css">css</span>
+                  </div>
+                  <p class="task-date">Jun 8</p>
                 </div>
                 <div class="task-card">
-                  <p class="task-title">Work on js</p>
-                  <p class="task-date">Due: June 22</p>
+                  <div class="card-top">
+                    <p class="task-title">Connect local storage</p>
+                    <span class="card-tag tag-js">js</span>
+                  </div>
+                  <p class="task-date">Jun 18</p>
                 </div>
               </div>
             </div>
@@ -100,17 +131,24 @@
           <div class="kanban-column">
             <div class="column-header">
               <h2>Done</h2>
+              <span class="col-count">2</span>
             </div>
             <div class="column-body">
               <!-- task cards -->
               <div class="column-body">
                 <div class="task-card">
-                  <p class="task-title">Design calender</p>
-                  <p class="task-date">Due: June 30</p>
+                  <div class="card-top">
+                    <p class="task-title">Set up repo</p>
+                    <span class="card-tag tag-copy">git</span>
+                  </div>
+                  <p class="task-date overdue">May 11</p>
                 </div>
                 <div class="task-card">
-                  <p class="task-title">Add colour theme</p>
-                  <p class="task-date">Due: June 30</p>
+                  <div class="card-top">
+                    <p class="task-title">HTML skeleton</p>
+                    <span class="card-tag tag-ui">html</span>
+                  </div>
+                  <p class="task-date overdue">May 13</p>
                 </div>
               </div>
             </div>
