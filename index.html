@@ -14,20 +14,17 @@
     <div class="app-shell">
       <!-- sidebar -->
       <aside class="sidebar">
-        <aside class="sidebar">
-          <button class="sidebar-toggle" aria-label="Toggle menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-          <nav class="sidebar-nav">
-            <a href="#" class="active" aria-label="Board view">&#9632;</a>
-            <a href="#" aria-label="Calendar view">&#9632;</a>
-            <a href="#" aria-label="Stats">&#9632;</a>
-            <!-- #9632 is a placeholder value -->
-          </nav>
-        </aside>
+        <button class="sidebar-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="sidebar-nav">
+          <a href="#" class="active" aria-label="Board view">&#9632;</a>
+          <a href="#" aria-label="Calendar view">&#9632;</a>
+          <a href="#" aria-label="Stats">&#9632;</a>
+          <!-- #9632 is a placeholder value -->
+        </nav>
       </aside>
 
       <!-- content -->
@@ -45,19 +42,19 @@
         <div class="stats-bar">
           <div class="stat-card">
             <span class="stat-label">Backlog</span>
-            <span class="stat-value">0</span>
+            <span class="stat-value" id="stat-backlog">3</span>
           </div>
           <div class="stat-card">
             <span class="stat-label">In Progress</span>
-            <span class="stat-value">0</span>
+            <span class="stat-value" id="stat-inprogress">2</span>
           </div>
           <div class="stat-card">
             <span class="stat-label">Done</span>
-            <span class="stat-value">0</span>
+            <span class="stat-value" id="stat-done">2</span>
           </div>
           <div class="stat-card">
             <span class="stat-label">Complete</span>
-            <span class="stat-value">0%</span>
+            <span class="stat-value" id="stat-pct">29%</span>
           </div>
         </div>
 
@@ -66,98 +63,146 @@
           <div class="kanban-column">
             <div class="column-header">
               <h2>Backlog</h2>
-              <span class="col-count">3</span>
+              <span class="col-count" id="count-backlog">3</span>
             </div>
-            <div class="column-body">
-              <!-- task cards -->
-              <div class="column-body">
-                <div class="task-card">
-                  <div class="card-top">
-                    <p class="task-title">Write landing page copy</p>
-                    <span class="card-tag tag-copy">copy</span>
-                  </div>
-                  <p class="task-date overdue">May 2</p>
+
+            <!-- task cards -->
+            <div class="column-body" id="body-backlog">
+              <div class="task-card">
+                <div class="card-top">
+                  <p class="task-title">Write landing page copy</p>
+                  <span class="card-tag tag-copy">copy</span>
                 </div>
-                <div class="task-card">
-                  <div class="card-top">
-                    <p class="task-title">Design logo varients</p>
-                    <span class="card-tag tag-ui">design</span>
-                  </div>
-                  <p class="task-date">Jun 14</p>
+                <p class="task-date overdue">May 2</p>
+              </div>
+              <div class="task-card">
+                <div class="card-top">
+                  <p class="task-title">Design logo varients</p>
+                  <span class="card-tag tag-ui">design</span>
                 </div>
-                <div class="task-card">
-                  <div class="card-top">
-                    <p class="task-title">Set up analytics</p>
-                    <span class="card-tag tag-js">js</span>
-                  </div>
-                  <p class="task-date">Jun 18</p>
+                <p class="task-date">Jun 14</p>
+              </div>
+              <div class="task-card">
+                <div class="card-top">
+                  <p class="task-title">Set up analytics</p>
+                  <span class="card-tag tag-js">js</span>
                 </div>
+                <p class="task-date">Jun 18</p>
               </div>
             </div>
             <div class="column-footer">
-              <button class="add-task-btn">+ Add Task</button>
+              <button class="add-task-btn" onclick="openModal('backlog')">
+                + Add Task
+              </button>
             </div>
           </div>
 
           <div class="kanban-column">
             <div class="column-header">
               <h2>In Progress</h2>
-              <span class="col-count">2</span>
+              <span class="col-count" id="count-inprogress">2</span>
             </div>
-            <div class="column-body">
-              <!-- task cards -->
-              <div class="column-body">
-                <div class="task-card">
-                  <div class="card-top">
-                    <p class="task-title">Build kanban layout</p>
-                    <span class="card-tag tag-css">css</span>
-                  </div>
-                  <p class="task-date">Jun 8</p>
+
+            <!-- task cards -->
+            <div class="column-body" id="body-inprogress">
+              <div class="task-card">
+                <div class="card-top">
+                  <p class="task-title">Build kanban layout</p>
+                  <span class="card-tag tag-css">css</span>
                 </div>
-                <div class="task-card">
-                  <div class="card-top">
-                    <p class="task-title">Connect local storage</p>
-                    <span class="card-tag tag-js">js</span>
-                  </div>
-                  <p class="task-date">Jun 18</p>
+                <p class="task-date">Jun 8</p>
+              </div>
+              <div class="task-card">
+                <div class="card-top">
+                  <p class="task-title">Connect local storage</p>
+                  <span class="card-tag tag-js">js</span>
                 </div>
+                <p class="task-date">Jun 18</p>
               </div>
             </div>
             <div class="column-footer">
-              <button class="add-task-btn">+ Add Task</button>
+              <button class="add-task-btn" onclick="openModal('inprogress')">
+                + Add Task
+              </button>
             </div>
           </div>
 
           <div class="kanban-column">
             <div class="column-header">
               <h2>Done</h2>
-              <span class="col-count">2</span>
+              <span class="col-count" id="count-done">2</span>
             </div>
-            <div class="column-body">
-              <!-- task cards -->
-              <div class="column-body">
-                <div class="task-card">
-                  <div class="card-top">
-                    <p class="task-title">Set up repo</p>
-                    <span class="card-tag tag-copy">git</span>
-                  </div>
-                  <p class="task-date overdue">May 11</p>
+
+            <!-- task cards -->
+            <div class="column-body" id="body-done">
+              <div class="task-card">
+                <div class="card-top">
+                  <p class="task-title">Set up repo</p>
+                  <span class="card-tag tag-copy">git</span>
                 </div>
-                <div class="task-card">
-                  <div class="card-top">
-                    <p class="task-title">HTML skeleton</p>
-                    <span class="card-tag tag-ui">html</span>
-                  </div>
-                  <p class="task-date overdue">May 13</p>
+                <p class="task-date overdue">May 11</p>
+              </div>
+              <div class="task-card">
+                <div class="card-top">
+                  <p class="task-title">HTML skeleton</p>
+                  <span class="card-tag tag-ui">html</span>
                 </div>
+                <p class="task-date overdue">May 13</p>
               </div>
             </div>
             <div class="column-footer">
-              <button class="add-task-btn">+ Add Task</button>
+              <button class="add-task-btn" onclick="openModal('done')">
+                + Add Task
+              </button>
             </div>
           </div>
         </div>
       </main>
+    </div>
+
+    <!-- add task modal -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal" id="modal">
+        <div class="modal-scanline"></div>
+
+        <div class="modal-header">
+          <span class="modal-title">New Task</span>
+          <button class="modal-close" id="modal-close" aria-label="Close modal">
+            &#x2715;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="field">
+            <label for="inp-title">Task name</label>
+            <input
+              type="text"
+              id="inp-title"
+              placeholder="What needs to be done?"
+            />
+          </div>
+
+          <div class="field">
+            <label for="inp-date">Due date</label>
+            <input type="text" id="inp-date" placeholder="e.g. Jun 20" />
+          </div>
+
+          <div class="field">
+            <label>Category</label>
+            <div class="tag-options" id="tag-options">
+              <span class="tag-opt tag-opt-css" data-tag="css">css</span>
+              <span class="tag-opt tag-opt-js" data-tag="js">js</span>
+              <span class="tag-opt tag-opt-ui" data-tag="ui">ui</span>
+              <span class="tag-opt tag-opt-copy" data-tag="copy">copy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-cancel" id="btn-cancel">Cancel</button>
+          <button class="btn-submit" id="btn-submit">Launch Task</button>
+        </div>
+      </div>
     </div>
 
     <script src="js/app.js"></script>
