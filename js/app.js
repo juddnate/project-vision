@@ -65,8 +65,8 @@ function getSelectedTag() {
 btnSubmit.addEventListener("click", submitTask);
 
 // also submit when 'enter' is pressed in the title field
-inputTitle.addEventListener("keydown", function (event) {
-  if (event.key === "Enter") {
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Enter" && modalOverlay.classList.contains("open")) {
     submitTask();
   }
 });
@@ -106,12 +106,18 @@ function submitTask() {
     (isDone ? " done-card" : "");
 
   card.innerHTML = `
-    <div class="card-top">
-      <p class="task-title">${title}</p>
-      <span class="card-tag ${tagClass}">${tagKey}</span>
-    </div>
+  <div class="card-top">
+    <p class="task-title">${title}</p>
+    <span class="card-tag ${tagClass}">${tagKey}</span>
+  </div>
+  <div class="card-bottom">
     <p class="task-date">${date}</p>
-  `;
+    <div class="card-actions">
+      <div class="chk" onclick="markComplete(this.closest('.task-card'))"></div>
+      <button class="delete-btn" onclick="deleteCard(this.closest('.task-card'))">&#x2715;</button>
+    </div>
+  </div>
+`;
 
   // drop it into the right column
   const columnBody = document.getElementById("body-" + targetColumn);
@@ -120,6 +126,7 @@ function submitTask() {
   // update stats bar and column badge
   updateStats();
 
+  saveTasks();
   closeModal();
 }
 
@@ -140,3 +147,86 @@ function updateStats() {
   document.getElementById("count-inprogress").textContent = inprogressCount;
   document.getElementById("count-done").textContent = doneCount;
 }
+
+function markComplete(card) {
+  card.classList.toggle("done-card");
+  const checkbox = card.querySelector(".chk");
+  checkbox.classList.toggle("on");
+  updateStats();
+  saveTasks();
+}
+
+function deleteCard(card) {
+  card.style.transition = "opacity 0.2s ease, transform 0.2s ease";
+  card.style.opacity = "0";
+  card.style.transform = "scale(0.92)";
+  setTimeout(() => {
+    card.remove();
+    updateStats();
+    saveTasks();
+  }, 200);
+}
+
+// save all tasks to localStorage
+function saveTasks() {
+  const tasks = [];
+  document.querySelectorAll(".task-card").forEach((card) => {
+    tasks.push({
+      title: card.querySelector(".task-title").textContent,
+      date: card.querySelector(".task-date").textContent,
+      tag: card.querySelector(".card-tag").textContent,
+      column: card.closest(".column-body").id,
+      complete: card.classList.contains("done-card"),
+    });
+  });
+  localStorage.setItem("orbit-tasks", JSON.stringify(tasks));
+}
+
+// load tasks on page start
+function loadTasks() {
+  const saved = localStorage.getItem("orbit-tasks");
+  if (!saved) return;
+
+  JSON.parse(saved).forEach((task) => {
+    const tagClassMap = {
+      css: "tag-css",
+      js: "tag-js",
+      ui: "tag-ui",
+      copy: "tag-copy",
+    };
+    const tagClass = tagClassMap[task.tag] || "tag-css";
+    const isActive = task.column === "body-inprogress";
+    const isDone = task.column === "body-done";
+
+    const card = document.createElement("div");
+    card.className =
+      "task-card" +
+      (isActive ? " active-card" : "") +
+      (isDone ? " done-card" : "");
+
+    card.innerHTML = `
+      <div class="card-top">
+        <p class="task-title">${task.title}</p>
+        <span class="card-tag ${tagClass}">${task.tag || "css"}</span>
+      </div>
+      <div class="card-bottom">
+        <p class="task-date">${task.date}</p>
+        <div class="card-actions">
+          <div class="chk ${task.complete ? "on" : ""}"
+               onclick="markComplete(this.closest('.task-card'))"></div>
+          <button class="delete-btn"
+                  onclick="deleteCard(this.closest('.task-card'))">&#x2715;</button>
+        </div>
+      </div>
+    `;
+
+    const columnBody = document.getElementById(task.column);
+    if (columnBody) {
+      columnBody.appendChild(card);
+    }
+  });
+
+  updateStats();
+}
+
+loadTasks();

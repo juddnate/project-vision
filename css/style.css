@@ -805,3 +805,34 @@ body {
   border-color: rgba(255, 80, 80, 0.6) !important;
   animation: shake 0.35s ease;
 }
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: rgba(255, 80, 80, 0.7);
+  background: rgba(255, 80, 80, 0.08);
+}
